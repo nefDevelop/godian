@@ -19,6 +19,20 @@ build:
     thumb: { width: 480, height: 270, fit: fill, focal: center, quality: 78 }
     wide:  { width: 1200, fit: fit }
 
+# Render hooks (opcional). Controlan el HTML emitido desde Markdown.
+# Los valores mostrados son los que se usan por defecto.
+render:
+  headings:
+    anchors: true          # ancla enlazable en cada encabezado
+    anchor_label: "#"      # símbolo del ancla
+  external_links:
+    target: "_blank"       # vacío = sin target
+    rel: "noopener noreferrer"  # vacío = sin rel
+  images:
+    loading: lazy          # lazy | eager | "" (sin atributo)
+    decoding: async        # async | sync | "" (sin atributo)
+    figure: true           # envuelve imágenes con alt en <figure>/<figcaption>
+
 # Si se omite, se usan las colecciones estándar (blog, docs, authors, series, pages).
 # collections:
 #   - { name: blog, folder: blog }

@@ -51,6 +51,12 @@ func WithTranslator(fn func(key string) string) Option {
 	return func(r *Renderer) { r.tr = fn }
 }
 
+// WithRenderConfig aplica los render hooks configurables (encabezados, enlaces
+// externos e imágenes) que controlan el HTML emitido.
+func WithRenderConfig(cfg domain.RenderConfig) Option {
+	return func(r *Renderer) { r.render = cfg }
+}
+
 // WithImageShortcode resuelve el shortcode {{image src=… preset=… alt=…}}.
 func WithImageShortcode(fn func(args map[string]string) (template.HTML, error)) Option {
 	return func(r *Renderer) { r.imageShortcode = fn }
@@ -80,11 +86,12 @@ type Renderer struct {
 	wikilinkResolver func(target string) (string, bool)
 	embedResolver    func(target string) (template.HTML, bool)
 	tr               func(key string) string
+	render           domain.RenderConfig
 }
 
 // New construye un Renderer con las extensiones del tema.
 func New(opts ...Option) *Renderer {
-	r := &Renderer{shortcodes: map[string]Shortcode{}}
+	r := &Renderer{shortcodes: map[string]Shortcode{}, render: domain.DefaultRenderConfig()}
 	for _, o := range opts {
 		o(r)
 	}
@@ -102,7 +109,7 @@ func New(opts ...Option) *Renderer {
 			),
 			parser.WithASTTransformers(
 				util.Prioritized(&attributeTransformer{}, 100),
-				util.Prioritized(&figureTransformer{}, 200),
+				util.Prioritized(&figureTransformer{enabled: r.render.Images.Figure}, 200),
 				util.Prioritized(&calloutTransformer{}, 300),
 			),
 		),
@@ -118,6 +125,7 @@ func New(opts ...Option) *Renderer {
 				wikilinks:       r.wikilinkResolver,
 				embeds:          r.embedResolver,
 				tr:              r.tr,
+				render:          r.render,
 			}, 500)),
 		),
 	)
