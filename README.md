@@ -32,6 +32,7 @@ make build          # compila a bin/godian (usa -tags nodynamic)
 godian build [-config site.yaml] [-drafts]        # genera el sitio en dist/
 godian serve [-config site.yaml] [-addr :4321]    # dev server + hot reload (SSE)
 godian new [-config site.yaml] [-collection blog] [-title "Título"] <slug>
+godian new-theme <dir>                            # copia el tema por defecto a <dir>
 godian check [-config site.yaml]                  # valida el contenido
 godian version
 ```
@@ -39,6 +40,7 @@ godian version
 - `build`: genera el sitio. `-drafts` incluye borradores.
 - `serve`: sirve `dist/` y **reconstruye al detectar cambios** en contenido/tema/assets/config; recarga el navegador.
 - `new`: crea `content/<colección>/<slug>.md` con frontmatter listo (`draft: true`). *Las banderas van antes del slug.*
+- `new-theme`: copia el tema por defecto (`themes/default/`) a `<dir>` para personalizarlo (falla si el directorio no está vacío).
 - `check`: valida el contenido (imágenes referenciadas/huérfanas, `alt` faltante, series con capítulos inexistentes, títulos vacíos); sale con código 1 si hay problemas.
 - `version`: imprime la versión (sobrescribible con `-ldflags "-X .../cli.Version=x.y.z"`).
 
@@ -256,7 +258,7 @@ Además de GFM (tablas, tachado, listas de tareas, autolinks):
 
 ## Temas
 
-Un **tema** es una carpeta con plantillas, assets y un manifiesto. El tema por defecto va **embebido en el binario**; si defines `build.theme_dir`, se **superpone archivo a archivo** (los que falten caen al tema por defecto).
+Un **tema** es una carpeta con plantillas, assets y un manifiesto. El tema por defecto vive en [`themes/default/`](themes/default) (editable y versionado) y va **embebido en el binario**; si defines `build.theme_dir`, se **superpone archivo a archivo** (los que falten caen al tema por defecto). Para empezar, cópialo con `godian new-theme themes/mi-tema`.
 
 ```
 themes/<nombre>/
@@ -418,7 +420,7 @@ internal/infrastructure/
   frontmatter/                       frontmatter YAML
   markdown/                          pipeline goldmark + extensiones + shortcodes/islas
   render/                            motor html/template
-  theme/                             tema embebido + overlay
+  theme/                             carga de tema (overlay + scaffold)
   islands/                           registro de componentes/islas
   images/                            variantes WebP + <picture>
   og/                                OG images nativas
@@ -430,7 +432,8 @@ internal/presentation/
   cli/                               comandos
   server/                            dev server + hot reload
 content/                             contenido del sitio (ejemplo)
-internal/infrastructure/theme/default/  tema por defecto (embebido)
+themes/default/                      tema por defecto (editable + embebido)
+themes/themes.go                     embed del tema por defecto
 tools/genchroma/                     generador del CSS de Chroma
 deploy/                              ejemplos de despliegue
 ```

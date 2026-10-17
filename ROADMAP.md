@@ -191,6 +191,14 @@
 - [x] Delta de binario medido: **~1,4 MB** (vs. minificador casero)
 - [x] Tests + fuzz de HTML/CSS/JS
 
+### F23 — Tema publicable y scaffolding
+- [x] Tema por defecto extraído a `themes/default/` (editable y versionado)
+- [x] Paquete `themes` con `go:embed default`; `theme.Load` usa `themes.Default()`
+- [x] Comando **`godian new-theme <dir>`** (copia el tema; falla si el dir no está vacío)
+- [x] `theme.Scaffold` reutilizable + tests (embed, scaffold, carga del copiado)
+- [x] `tools/genchroma` apunta a la nueva ruta
+- [x] Docs (README: uso, sección Temas y estructura)
+
 ## 🧭 Backlog (competencias y mejoras)
 
 > Comparado con Hugo / Zola / Eleventy / Jekyll / Astro. Cada ítem con una nota de qué es.
@@ -204,9 +212,6 @@
 
 ### Multilingüe (grande)
 - [ ] **Multilingüe real**: contenido por idioma, `hreflang` y selector. (Hoy solo i18n de UI.)
-
-### Publicación
-- [ ] Publicar el tema `default` como plantilla reutilizable.
 
 ### Descartado por diseño (documentado)
 - [x] **Sass/SCSS, PostCSS, bundling JS** (Hugo Pipes): el generador no compila CSS/JS; el tema los aporta.
