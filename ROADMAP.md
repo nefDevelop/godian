@@ -169,23 +169,38 @@
 - [x] Textos de JS (copiar/`Copied!`, “sin resultados”) vía `window.__i18n`
 - [x] `i18n/en.json` y `i18n/es.json`; docs en README
 
+### F20 — Sitemap index
+- [x] `sitemap.xml` como **índice** (`<sitemapindex>`) cuando el sitio supera el límite del protocolo
+- [x] Troceado automático en `sitemap-1.xml`, `sitemap-2.xml`… (>50 000 URLs)
+- [x] Sitios pequeños siguen emitiendo un único `sitemap.xml` (sin índice)
+- [x] Tests unitarios (único y troceado + índice)
+
+### F21 — Render hooks por config
+- [x] Sección `render:` en `site.yaml` (headings, enlaces externos e imágenes)
+- [x] Encabezados: `anchors` on/off y símbolo `anchor_label` configurable
+- [x] Enlaces externos: `target` y `rel` configurables (vacíos = sin atributo)
+- [x] Imágenes: `loading`/`decoding` y toggle de `<figure>`/`<figcaption>`
+- [x] Defaults equivalentes al comportamiento previo (compatibilidad total)
+- [x] Tests (markdown, imágenes, config)
+
+### F22 — Minificado (HTML/CSS/JS)
+- [x] `tdewolff/minify/v2` (Go puro, sin cgo) para HTML, CSS y JS
+- [x] Sustituye el minificador casero de HTML/CSS (elimina código propio)
+- [x] `KeepQuotes` en HTML para conservar la salida estable
+- [x] Fallback a la entrada sin cambios ante cualquier error de minificado
+- [x] Delta de binario medido: **~1,4 MB** (vs. minificador casero)
+- [x] Tests + fuzz de HTML/CSS/JS
+
 ## 🧭 Backlog (competencias y mejoras)
 
 > Comparado con Hugo / Zola / Eleventy / Jekyll / Astro. Cada ítem con una nota de qué es.
 > Orden orientativo; se irá depurando ítem a ítem.
 
-### Feeds / SEO (pequeños, alto valor)
-- [ ] **Sitemap index** (sitios grandes) y **feeds por taxonomía**.
-
 ### Datos y contenido
-- [ ] **Render hooks** adicionales configurables (imágenes, headings).
 - [ ] **Menús por idioma**.
 
 ### Rendimiento / entrega
 - [ ] **Incremental builds** (reconstruir solo lo cambiado).
-- [ ] **HMR granular** (hot swap de CSS sin recargar).
-- [ ] **PWA / service worker** (offline).
-- [ ] **Minificado de JS** (o integrar un minificador seguro).
 
 ### Multilingüe (grande)
 - [ ] **Multilingüe real**: contenido por idioma, `hreflang` y selector. (Hoy solo i18n de UI.)

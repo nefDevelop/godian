@@ -61,13 +61,27 @@ build:
   assets_dir: assets          # estáticos fuente (imágenes, favicon…) servidos desde /
   data_dir: data              # datos estructurados (JSON/YAML/CSV)
   i18n_dir: i18n              # traducciones de la interfaz (i18n/<lang>.json)
-  minify: true                # minifica HTML y CSS
+  minify: true                # minifica HTML, CSS y JS
   fingerprint: true           # hash en el nombre de CSS/JS
   optimize_images: true       # variantes WebP + <picture>/srcset + LQIP
   clean: true                 # limpia dist/ antes de cada build
   image_presets:              # opcional; para {{image src=… preset=…}}
     thumb: { width: 480, height: 270, fit: fill, focal: center }
     wide:  { width: 1200, fit: fit }
+
+# Render hooks (opcional): controlan el HTML emitido desde Markdown.
+# Los valores mostrados son los que se usan por defecto.
+render:
+  headings:
+    anchors: true              # ancla enlazable en cada encabezado
+    anchor_label: "#"          # símbolo del ancla
+  external_links:
+    target: "_blank"           # vacío = sin target
+    rel: "noopener noreferrer" # vacío = sin rel
+  images:
+    loading: lazy              # lazy | eager | "" (sin atributo)
+    decoding: async            # async | sync | "" (sin atributo)
+    figure: true               # envuelve imágenes con alt en <figure>/<figcaption>
 
 # Colecciones (opcional; por defecto: blog, docs, authors, series, pages)
 collections:
@@ -378,15 +392,16 @@ Partials estáticos: `cta`, `badge`, `kbd`.
 - **Artículo**: progreso de lectura, volver arriba, prev/next, relacionados, navegación de serie y compartir.
 - **Home**: post destacado (pinned) y widgets (tags, categorías, stats).
 - **UI**: dark mode con persistencia, View Transitions, Giscus, KaTeX/Mermaid/PhotoSwipe (carga diferida).
-- **SEO/Meta**: canonical por página, favicon + manifest + `theme-color` generados, JSON-LD (WebSite/BlogPosting/**CollectionPage**/**Person**), **`rel=prev/next`** en paginación, **`sizes`** en `srcset`, OG/Twitter y **OG images nativas**, RSS/**Atom**/**JSON Feed**, sitemap y **`robots.txt`**.
+- **SEO/Meta**: canonical por página, favicon + manifest + `theme-color` generados, JSON-LD (WebSite/BlogPosting/**CollectionPage**/**Person**), **`rel=prev/next`** en paginación, **`sizes`** en `srcset`, OG/Twitter y **OG images nativas**, RSS/**Atom**/**JSON Feed**, sitemap (con **índice** si el sitio es grande) y **`robots.txt`**.
 - **URLs**: **aliases/redirects** por frontmatter (páginas de redirección).
 - **Datos**: carpeta **`data/`** (JSON/YAML/CSV) accesible en plantillas (`{{ index .Data "…" }}`).
 - **Enlaces**: los externos en Markdown llevan `target="_blank" rel="noopener noreferrer"`.
+- **Render hooks configurables** (`render:`): anclas de encabezados, `target`/`rel` de enlaces externos y atributos/`<figure>` de imágenes.
 - **Imágenes**: WebP + `srcset`, **LQIP** (placeholder difuminado) y **presets** (`fit`/`fill`/`focal`/`blur`) vía `{{image}}`; **AVIF opt-in** (`-tags avif`).
 - **Offline**: KaTeX, Mermaid y PhotoSwipe **vendorizados** (sin CDN).
 - **i18n**: textos de la interfaz externalizados en `i18n/<lang>.{json,yaml}` (overlay sobre los defaults embebidos). El build **avisa** si falta el archivo o claves (p. ej. una taxonomía nueva `taxonomy.<name>`). Ver abajo.
 - **Verificación**: el build valida referencias (assets y enlaces internos) y **falla** si hay roturas.
-- **Assets**: fingerprinting y minificado propio de HTML/CSS.
+- **Assets**: fingerprinting y minificado de HTML/CSS/JS con **`tdewolff/minify`**.
 
 ---
 
@@ -407,9 +422,9 @@ internal/infrastructure/
   islands/                           registro de componentes/islas
   images/                            variantes WebP + <picture>
   og/                                OG images nativas
-  feed/                              RSS + sitemap
+  feed/                              RSS + Atom + JSON Feed + sitemap (+ índice)
   output/                            escritura de artefactos
-  minify/                            minificado propio (HTML/CSS)
+  minify/                            minificado HTML/CSS/JS (tdewolff/minify)
   verify/                            verificación de referencias
 internal/presentation/
   cli/                               comandos
