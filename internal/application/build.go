@@ -58,7 +58,7 @@ type FeedGenerator interface {
 	RSS(site domain.SiteConfig, posts []domain.BlogPost) ([]byte, error)
 	Atom(site domain.SiteConfig, posts []domain.BlogPost) ([]byte, error)
 	JSONFeed(site domain.SiteConfig, posts []domain.BlogPost) ([]byte, error)
-	Sitemap(site domain.SiteConfig, paths []string) ([]byte, error)
+	Sitemaps(site domain.SiteConfig, paths []string) (map[string][]byte, error)
 }
 
 // Options agrupa parámetros de presentación del build.
@@ -945,12 +945,14 @@ func (b *Build) writeFeeds(posts []domain.BlogPost, paths []string) error {
 		return err
 	}
 
-	sitemap, err := b.feeds.Sitemap(b.opts.Site, paths)
+	sitemaps, err := b.feeds.Sitemaps(b.opts.Site, paths)
 	if err != nil {
 		return err
 	}
-	if err := b.output.Write("sitemap.xml", sitemap); err != nil {
-		return err
+	for name, data := range sitemaps {
+		if err := b.output.Write(name, data); err != nil {
+			return err
+		}
 	}
 
 	return b.writeRobots()
