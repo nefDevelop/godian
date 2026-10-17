@@ -83,8 +83,13 @@ Contenido de la segunda.
 | `carousel` | `images` (coma) | `{{island carousel images="/a.jpg,/b.jpg"}}` |
 | `gallery` | `images` (coma) | `{{island gallery images="/a.jpg,/b.jpg"}}` |
 | `rating` | `max`, `value` | `{{island rating value=3}}` |
+| `chart` | `type` (bar/line), `values`, `labels`, `max`, `title` | `{{island chart values="3,5,2,8" labels="A,B,C,D"}}` |
 
-Y el partial estático `cta`: `{{partial cta text="Docs" url="/docs/"}}`.
+Y partials estáticos: `cta`, `badge`, `kbd`, `timeline`, `steps`, `embed` y `tooltip`.
+
+- `timeline` y `steps` envuelven una lista Markdown (bloque): `{{#partial timeline}}` … `{{/partial}}`.
+- `embed`: `{{partial embed src="https://…" title="…" ratio="16x9"}}` (ratios: `16x9`, `4x3`, `1x1`, `21x9`).
+- `tooltip`: `{{partial tooltip text="Explicación" label="término"}}`.
 
 ## Carga diferida
 

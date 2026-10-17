@@ -57,6 +57,16 @@ El código de uso va en `code span` para que puedas copiarlo.
 
 {{island rating value=3}}
 
+## chart
+
+`{{island chart values="3,5,2,8" labels="Enero,Febrero,Marzo,Abril" title="Visitas"}}`
+
+{{island chart values="3,5,2,8" labels="Enero,Febrero,Marzo,Abril" title="Visitas"}}
+
+`{{island chart type=line values="4,8,6,9,7" labels="Lun,Mar,Mié,Jue,Vie"}}`
+
+{{island chart type=line values="4,8,6,9,7" labels="Lun,Mar,Mié,Jue,Vie"}}
+
 ## carousel
 
 `{{island carousel images="/demo-1.png,/demo-2.png"}}`
@@ -94,6 +104,29 @@ El código de uso va en `code span` para que puedas copiarlo.
 `{{partial kbd keys="Ctrl+K"}}` → {{partial kbd keys="Ctrl+K"}}
 
 `{{partial cta text="Ir a Docs" url="/docs/"}}` → {{partial cta text="Ir a Docs" url="/docs/"}}
+
+`{{partial tooltip text="Lenguaje compilado y con recolector de basura" label="Go"}}` → {{partial tooltip text="Lenguaje compilado y con recolector de basura" label="Go"}}
+
+`{{partial embed src="https://example.com" title="Ejemplo" ratio="16x9"}}`
+
+{{partial embed src="https://example.com" title="Ejemplo" ratio="16x9"}}
+
+`{{#partial timeline}}` con una lista:
+
+{{#partial timeline}}
+- **2024** — Primera versión del tema.
+- **2025** — Islas, taxonomías y feeds.
+- **2026** — Multilingüe y componentes nuevos.
+{{/partial}}
+
+`{{#partial steps}}` con una lista ordenada:
+
+{{#partial steps}}
+1. Instala el binario.
+2. Crea el `site.yaml`.
+3. Ejecuta `godian build`.
+{{/partial}}
+
 
 ## Islas con contenido (bloque)
 

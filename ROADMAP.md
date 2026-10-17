@@ -111,7 +111,7 @@
 - [x] Shortcodes `{{island n k=v}}` y `{{partial n k=v}}`; funcs de plantilla `island`/`partial`/`dict`
 - [x] Runtime `islands.js` con manifest, carga diferida (`idle|visible|eager`) e import único por nombre
 - [x] `manifest.json` generado + minify; error de build si la isla no existe
-- [x] Ejemplos: `counter`, `tabs`, `accordion`, `copy`, `spoiler`, `progress`, `theme-picker`, `carousel`, `rating`, `video`, `share`, `clock`, `countdown`; partials `cta`, `badge`, `kbd`
+- [x] Ejemplos: `counter`, `tabs`, `accordion`, `copy`, `spoiler`, `progress`, `theme-picker`, `carousel`, `rating`, `video`, `share`, `clock`, `countdown`, `chart`; partials `cta`, `badge`, `kbd`, `timeline`, `steps`, `embed`, `tooltip`
 - [x] Documentación: `/docs/components/` (guía) y `/docs/islands-gallery/` (galería en vivo)
 
 ### F12 — Publicación, feeds y datos (Tanda 1)

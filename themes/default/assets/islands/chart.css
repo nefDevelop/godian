@@ -1,0 +1,46 @@
+.chart-figure {
+	margin: 1.25rem 0;
+}
+
+.chart-figure svg {
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.chart-axis {
+	stroke: var(--border);
+	stroke-width: 1;
+}
+
+.chart-bar {
+	fill: var(--accent);
+}
+
+.chart-line {
+	fill: none;
+	stroke: var(--accent);
+	stroke-width: 2;
+}
+
+.chart-dot {
+	fill: var(--accent);
+}
+
+.chart-value {
+	fill: var(--fg);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+
+.chart-label {
+	fill: var(--muted);
+	font-size: 12px;
+}
+
+.chart-title {
+	text-align: center;
+	color: var(--muted);
+	font-size: 0.85rem;
+	margin-top: 0.25rem;
+}
