@@ -88,8 +88,14 @@ plantillas, `PageData`, chunks, islas y tokens.
 
 ## Desplegar
 
-`dist/` es estático. Consulta [`deploy/README.md`](deploy/README.md) para
-GitHub Pages, Cloudflare Pages, Netlify y Vercel, incluidas las subrutas.
+`dist/` es estático. Guías paso a paso por plataforma:
+
+- [Cloudflare Pages](deploy/cloudflare-pages.md)
+- [GitHub Pages](deploy/github-pages.md)
+- [Netlify](deploy/netlify.md)
+- [Vercel](deploy/vercel.md)
+
+Índice, subrutas y admin remoto: [`deploy/README.md`](deploy/README.md).
 
 ## Desarrollo
 

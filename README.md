@@ -600,7 +600,9 @@ generando con `make schema` para consumidores externos.
 
 ## Despliegue
 
-Ver `deploy/README.md` (GitHub Pages, Netlify, Cloudflare Pages, Vercel).
+Guías paso a paso: [Cloudflare Pages](deploy/cloudflare-pages.md),
+[GitHub Pages](deploy/github-pages.md), [Netlify](deploy/netlify.md) y
+[Vercel](deploy/vercel.md). Índice y plantillas: `deploy/README.md`.
 
 ### Subruta / GitHub Pages proyecto
 

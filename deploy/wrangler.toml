@@ -1,8 +1,12 @@
 # Cloudflare Pages. Copia a la raíz y ajusta el nombre del proyecto.
+# El subdominio pages.dev lo determina `name`: si usas "godian", la URL es
+# https://godian.pages.dev (debe coincidir con site.url).
 name = "godian-site"
 pages_build_output_dir = "dist"
 compatibility_date = "2024-01-01"
 
+# Pages Git integration no aplica este bloque: el comando de build se configura
+# en el dashboard (Settings → Build). Se conserva como referencia del comando.
+# Recuerda definir GO_VERSION=1.27.2 en el proyecto: la imagen v3 trae Go 1.24.3.
 [build]
-  # Cloudflare Pages incluye Go en su imagen de build.
   command = "GOFLAGS=-tags=nodynamic CGO_ENABLED=0 go build -o bin/godian ./cmd/godian && ./bin/godian build -config site.yaml"

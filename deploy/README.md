@@ -12,14 +12,31 @@ GOFLAGS=-tags=nodynamic CGO_ENABLED=0 go build -o bin/godian ./cmd/godian
 El tag `nodynamic` usa el libwebp transpilado a Go (sin cgo ni dependencias de runtime).
 `CGO_ENABLED=0` garantiza un binario estático.
 
-## Plataformas
+## Guías paso a paso
+
+| Plataforma | Guía | Configuración |
+|---|---|---|
+| Cloudflare Pages | [`cloudflare-pages.md`](cloudflare-pages.md) | `deploy/wrangler.toml` |
+| GitHub Pages | [`github-pages.md`](github-pages.md) | `.github/workflows/pages.yml` |
+| Netlify | [`netlify.md`](netlify.md) | `deploy/netlify.toml` |
+| Vercel | [`vercel.md`](vercel.md) | `deploy/vercel.json` |
+
+Cada guía cubre la URL pública y `base_path`, el build local, la conexión del
+repositorio, el despliegue, el dominio propio, la verificación y los errores
+típicos.
+
+## Plantillas
 
 | Plataforma | Archivo | Notas |
 |---|---|---|
 | GitHub Pages | `.github/workflows/pages.yml` | Manual; ajusta `site.url`/`base_path` a Pages antes de ejecutarlo |
 | Netlify | `deploy/netlify.toml` | Copiar a la raíz del repo |
-| Cloudflare Pages | `deploy/wrangler.toml` | Copiar a la raíz y ajustar `name` |
+| Cloudflare Pages | `deploy/wrangler.toml` | Copiar a la raíz y ajustar `name`; el comando de build se define en el dashboard |
 | Vercel | `deploy/vercel.json` | Copiar a la raíz |
+
+> En Cloudflare Pages, `wrangler.toml` solo aporta `pages_build_output_dir` y la
+> configuración de Functions. El comando de build se configura en el dashboard.
+> Además, la imagen v3 trae Go 1.24.3: define `GO_VERSION=1.27.2`.
 
 ## Subruta de despliegue
 

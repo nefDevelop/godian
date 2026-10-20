@@ -70,6 +70,7 @@
 - [x] Verificación de referencias en build (assets/enlaces; falla si hay roturas)
 - [x] Tests (frontmatter, application, markdown, images, i18n, verify)
 - [x] Configs de deploy (GitHub Pages, Netlify, Cloudflare Pages, Vercel)
+- [x] Guías de despliegue paso a paso por plataforma (`deploy/*.md`)
 - [x] README/ROADMAP/PLAN actualizados
 
 ### F8 — Pulido
