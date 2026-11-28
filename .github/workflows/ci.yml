@@ -26,8 +26,8 @@ jobs:
 
       - uses: actions/setup-go@v5
         with:
-          # >= 1.27.2 corrige vulnerabilidades de stdlib (html/template, net/http2).
-          go-version: "1.27.2"
+          # >= 1.27.4 corrige vulnerabilidades de stdlib (net/http, crypto/x509).
+          go-version: "1.27.4"
           cache: true
 
       - name: CI

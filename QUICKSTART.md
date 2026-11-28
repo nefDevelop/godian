@@ -5,7 +5,7 @@ construir el sitio: produce HTML/CSS/JS en `dist/`.
 
 ## Requisitos
 
-- Go 1.26 o superior (recomendado 1.27.2).
+- Go 1.26 o superior (recomendado 1.27.4).
 - `make` (opcional, pero recomendado).
 - Un repositorio Git para el contenido, si vas a desplegar.
 

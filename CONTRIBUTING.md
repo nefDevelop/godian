@@ -6,7 +6,7 @@ acordar el alcance.
 
 ## Requisitos
 
-- Go 1.26 o superior (se recomienda 1.27.2).
+- Go 1.26 o superior (se recomienda 1.27.4).
 - `make`.
 - No se necesita Node/npm para construir el sitio ni el admin. La copia Svelte
   antigua (`godian-cms/`) no forma parte del proyecto soportado.

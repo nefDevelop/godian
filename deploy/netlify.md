@@ -47,12 +47,12 @@ make build
    cp deploy/netlify.toml netlify.toml
    ```
 
-2. Revisa la versión de Go. La plantilla fija `1.26`; se recomienda `1.27.2`
+2. Revisa la versión de Go. La plantilla fija `1.26`; se recomienda `1.27.4`
    (corrige vulnerabilidades de la stdlib):
 
    ```toml
    [build.environment]
-   GO_VERSION = "1.27.2"
+   GO_VERSION = "1.27.4"
    ```
 
 3. En Netlify: **Add new site → Import an existing project**, elige el
@@ -109,7 +109,7 @@ ese archivo.
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| `go.mod requires go >= 1.26.0` | `GO_VERSION` antiguo | Subir a `1.27.2` |
+| `go.mod requires go >= 1.26.0` | `GO_VERSION` antiguo | Subir a `1.27.4` |
 | `bin/godian: not found` | Fallo del build de Go | Revisar logs; el comando encadena build y generación |
 | Publica una página en blanco | Publish directory incorrecto | `dist` |
 | Enlaces a Cloudflare | `site.url` sin cambiar | Editar y redesplegar |

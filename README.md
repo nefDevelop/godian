@@ -21,7 +21,7 @@ Proyecto open source con licencia MIT. Contribuciones, seguridad y cambios:
 
 ## Requisitos
 
-- Go **>= 1.26** (se recomienda **>= 1.27.2**, que corrige vulnerabilidades de la stdlib reportadas por `govulncheck`).
+- Go **>= 1.26** (se recomienda **>= 1.27.4**, que corrige vulnerabilidades de la stdlib reportadas por `govulncheck`).
 - `make` para los targets de desarrollo y CI.
 
 ## Instalación y build

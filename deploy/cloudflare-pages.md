@@ -83,7 +83,7 @@ de desplegar.
 4. En **Settings → Environment variables**, añade para Production y Preview:
 
    ```text
-   GO_VERSION=1.27.2
+   GO_VERSION=1.27.4
    ```
 
    Es obligatorio: la imagen v3 de Pages trae Go 1.24.3 por defecto y `go.mod`
@@ -138,7 +138,7 @@ anterior.
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| `go.mod requires go >= 1.26.0` | Imagen con Go antiguo | `GO_VERSION=1.27.2` en el proyecto |
+| `go.mod requires go >= 1.26.0` | Imagen con Go antiguo | `GO_VERSION=1.27.4` en el proyecto |
 | Enlaces a `godian.pages.dev` con otro dominio | `site.url` desactualizado | Corregir y reconstruir |
 | Assets 404 en subruta | `base_path` mal derivado | Usar la URL completa en `site.url` |
 | El admin da 404 | `admin.mode` no es `remote` | Activar admin remoto y desplegar Functions |

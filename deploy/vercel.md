@@ -105,7 +105,7 @@ final. No necesitas `cleanUrls` ni `trailingSlash`.
 | Síntoma | Causa | Solución |
 |---|---|---|
 | `No Output Directory named "dist"` | Build no generó `dist/` | Revisar build command y logs |
-| `go.mod requires go >= 1.26.0` | Toolchain no detectado | Añadir `toolchain go1.27.2` o usar build local |
+| `go.mod requires go >= 1.26.0` | Toolchain no detectado | Añadir `toolchain go1.27.4` o usar build local |
 | Detecta un framework incorrecto | Preset automático | Framework Preset `Other` |
 | Enlaces a Cloudflare | `site.url` sin cambiar | Editar y redesplegar |
 | El admin no guarda | No hay proxy de Functions | `api_mode: direct` + CORS o portar la Function |

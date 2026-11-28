@@ -91,7 +91,7 @@
 - [x] `staticcheck` (0 hallazgos) en Makefile (`make lint`) y CI; API deprecada de goldmark sustituida
 - [x] `gosec` (0 hallazgos; reglas por diseño excluidas y documentadas) y `govulncheck`
 - [x] Correcciones gosec: cierre de ficheros (G104), `ReadHeaderTimeout` (G112), contexto de shutdown (G118)
-- [x] Workflow de seguridad y CI con Go 1.27.2 (corrige vulnerabilidades de stdlib)
+- [x] Workflow de seguridad y CI con Go 1.27.4 (corrige vulnerabilidades de stdlib)
 - [x] Tests del dev server (notify, signature, estáticos)
 - [x] Dev server: `Content-Type` por extensión (CSS/JS se servían como `text/plain` y el navegador no aplicaba el tema)
 - [x] Tema por defecto pulido (layout, grid, TOC lateral, tags enlazados, color de acento configurable)

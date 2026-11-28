@@ -36,7 +36,7 @@ típicos.
 
 > En Cloudflare Pages, `wrangler.toml` solo aporta `pages_build_output_dir` y la
 > configuración de Functions. El comando de build se configura en el dashboard.
-> Además, la imagen v3 trae Go 1.24.3: define `GO_VERSION=1.27.2`.
+> Además, la imagen v3 trae Go 1.24.3: define `GO_VERSION=1.27.4`.
 
 ## Subruta de despliegue
 

@@ -81,7 +81,7 @@ El workflow es manual:
 3. Espera a los jobs `build` y `deploy`.
 4. La URL aparece en el entorno `github-pages`.
 
-El job de build usa Go 1.27.2 vía `actions/setup-go`, compila godian y ejecuta:
+El job de build usa Go 1.27.4 vía `actions/setup-go`, compila godian y ejecuta:
 
 ```sh
 ./bin/godian build -config site.yaml
