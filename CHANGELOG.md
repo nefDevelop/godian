@@ -9,15 +9,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- Base OSS: MIT license, security policy, contribution guide, code of conduct,
-  CI targets, issue/PR templates, quickstart and third-party notices.
+- Release automation: tag-driven workflow that publishes cross-platform
+  binaries and `SHA256SUMS`.
+- Step-by-step deployment guides for Cloudflare Pages, GitHub Pages, Netlify
+  and Vercel.
 
-## [0.1.0] - 2026-10-19
+### Fixed
+
+- `godian version` reports the module version from the build info instead of
+  always printing `dev` when the binary is not built with `-ldflags`.
+
+## [0.1.0] - 2026-11-28
 
 ### Added
 
 - Static site generator in Go with a single binary and no Node/runtime
   dependency for the site.
+- Base OSS: MIT license, security policy, contribution guide, code of conduct,
+  CI targets, issue/PR templates, quickstart and third-party notices.
 - Theme overlay with embedded default theme, `theme.yaml`, CSS chunks, islands,
   motion tokens and `godian new-theme` / `--minimal`.
 - Content collections (blog, docs, pages), authors, series, taxonomies, RSS,
