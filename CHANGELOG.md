@@ -7,17 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Added
-
-- Release automation: tag-driven workflow that publishes cross-platform
-  binaries and `SHA256SUMS`.
-- Step-by-step deployment guides for Cloudflare Pages, GitHub Pages, Netlify
-  and Vercel.
+## [0.1.1] - 2026-11-28
 
 ### Fixed
 
-- `godian version` reports the module version from the build info instead of
-  always printing `dev` when the binary is not built with `-ldflags`.
+- Security: release binaries are built with Go 1.27.4, which fixes the stdlib
+  vulnerabilities reported by `govulncheck` in `net/http` (GO-2026-6859) and
+  `crypto/x509` (GO-2026-6809) present in the 1.27.2 toolchain used by
+  `v0.1.0`.
+
+### Changed
+
+- CI, Security, Pages, Release and Gitea workflows pin Go 1.27.4.
+- The Netlify template pins `GO_VERSION=1.27.4` (it still said `1.26`).
 
 ## [0.1.0] - 2026-11-28
 
@@ -27,6 +29,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   dependency for the site.
 - Base OSS: MIT license, security policy, contribution guide, code of conduct,
   CI targets, issue/PR templates, quickstart and third-party notices.
+- Release automation: tag-driven workflow that publishes cross-platform
+  binaries and `SHA256SUMS`.
+- Step-by-step deployment guides for Cloudflare Pages, GitHub Pages, Netlify
+  and Vercel.
 - Theme overlay with embedded default theme, `theme.yaml`, CSS chunks, islands,
   motion tokens and `godian new-theme` / `--minimal`.
 - Content collections (blog, docs, pages), authors, series, taxonomies, RSS,
@@ -46,6 +52,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Deployment documentation for GitHub Pages, Cloudflare Pages, Netlify and
   Vercel.
 - Unit, integration, base-path, admin, proxy and theme tests.
+
+### Fixed
+
+- `godian version` reports the module version from the build info instead of
+  always printing `dev` when the binary is not built with `-ldflags`.
 
 ### Security
 
