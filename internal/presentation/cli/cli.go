@@ -11,6 +11,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"runtime/debug"
 	"strings"
 	"sync"
 	"syscall"
@@ -40,7 +41,21 @@ import (
 )
 
 // Version se puede sobrescribir en build con -ldflags "-X ...cli.Version=x.y.z".
+// Debe inicializarse a una constante: `-X` no surte efecto sobre llamadas.
 var Version = "dev"
+
+// buildVersion prefiere la versión inyectada y, si no la hay, usa la versión
+// del módulo que reporta el toolchain (p. ej. v0.1.0 al instalar por tag),
+// para no reportar siempre "dev".
+func buildVersion() string {
+	if Version != "" && Version != "dev" {
+		return Version
+	}
+	if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" && info.Main.Version != "(devel)" {
+		return info.Main.Version
+	}
+	return "dev"
+}
 
 const usage = `godian — generador de blog estático en Go
 
@@ -74,7 +89,7 @@ func Run(args []string) int {
 	case "schema":
 		return runSchema(args[2:])
 	case "version", "-v", "--version":
-		fmt.Printf("godian %s\n", Version)
+		fmt.Printf("godian %s\n", buildVersion())
 		return 0
 	case "help", "-h", "--help":
 		fmt.Print(usage)

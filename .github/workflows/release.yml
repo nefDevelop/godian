@@ -1,0 +1,52 @@
+name: Release
+
+# Publica binarios cross-platform y SHA256SUMS al crear un tag vX.Y.Z.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.2"
+          cache: true
+
+      - name: Build binaries
+        env:
+          VERSION: ${{ github.ref_name }}
+          LDFLAGS: -s -w -X github.com/nefdevelop/godian/internal/presentation/cli.Version=${{ github.ref_name }}
+        run: |
+          set -eu
+          mkdir -p bin
+          for os in linux darwin; do
+            for arch in amd64 arm64; do
+              GOOS="$os" GOARCH="$arch" CGO_ENABLED=0 GOFLAGS=-tags=nodynamic \
+                go build -trimpath -ldflags="$LDFLAGS" \
+                -o "bin/godian-${os}-${arch}" ./cmd/godian
+            done
+          done
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 GOFLAGS=-tags=nodynamic \
+            go build -trimpath -ldflags="$LDFLAGS" \
+            -o bin/godian-windows-amd64.exe ./cmd/godian
+          (cd bin && sha256sum godian-* > SHA256SUMS)
+
+      - name: Smoke test version
+        run: ./bin/godian-linux-amd64 version
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            bin/godian-*
+            bin/SHA256SUMS
+          generate_release_notes: true
