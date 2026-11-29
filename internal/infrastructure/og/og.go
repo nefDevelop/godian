@@ -62,7 +62,13 @@ func (g *Generator) Generate(site domain.SiteConfig, posts []domain.BlogPost) er
 		if err != nil {
 			return err
 		}
-		if err := writePNG(filepath.Join(dir, p.Slug+".png"), img); err != nil {
+		// El slug puede traer subcarpetas (content/blog/guia/intro.md):
+		// sin crear el directorio, os.Create falla y tumba el build entero.
+		path := filepath.Join(dir, p.Slug+".png")
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			return err
+		}
+		if err := writePNG(path, img); err != nil {
 			return err
 		}
 	}

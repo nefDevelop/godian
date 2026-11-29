@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-11-29
+
+### Fixed
+
+- Open Graph images for posts in a subfolder. The file was written with
+  `os.Create` without creating its directory, so a slug like
+  `guia/intro` failed the whole build with
+  `open dist/og/guia/intro.png: no such file or directory`.
+
 ## [0.1.3] - 2026-11-29
 
 ### Added
