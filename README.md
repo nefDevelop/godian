@@ -94,6 +94,8 @@ build:
 # `enabled: false` desactiva una colección sin borrar su contenido: no se carga,
 # no genera páginas (`/docs/` incluido), sale del schema y de options.json, y
 # desaparece del nav por defecto.
+# Las colecciones que no aparezcan en la lista se siguen cargando de su carpeta
+# por defecto, pero no se anuncian en options.json.
 collections:
   - { name: blog, folder: blog }
   - { name: docs, folder: docs, enabled: false }
