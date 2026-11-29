@@ -87,6 +87,11 @@ func BuildSchema(cfg domain.Config) Schema {
 		Taxonomies:  make([]SchemaTaxonomy, 0, len(taxonomies)),
 	}
 	for _, c := range collections {
+		// Una colección desactivada tampoco forma parte del contrato de
+		// contenido: el admin no debe ofrecer editarla.
+		if !c.IsEnabled() {
+			continue
+		}
 		s.Collections = append(s.Collections, collectionSchema(contentDir, c))
 	}
 	for _, t := range taxonomies {

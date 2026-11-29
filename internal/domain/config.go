@@ -245,9 +245,24 @@ type ImagePreset struct {
 }
 
 // CollectionConfig describe una colección de contenido dentro de ContentDir.
+//
+// Enabled permite desactivar una colección sin borrar su contenido: no se
+// carga ni se genera, y desaparece del schema y de options.json. Declarar
+// `collections:` desactiva las que no aparezcan en la lista; para no repetir
+// las estándar basta con marcar `enabled: false` en la que sobre.
 type CollectionConfig struct {
-	Name   string `yaml:"name"`
-	Folder string `yaml:"folder"`
+	Name    string `yaml:"name"`
+	Folder  string `yaml:"folder"`
+	Enabled *bool  `yaml:"enabled"`
+
+	// ContentDir se rellena al cargar la configuración con build.content_dir,
+	// para poder publicar la ruta real de la colección sin duplicarla.
+	ContentDir string `yaml:"-"`
+}
+
+// IsEnabled indica si la colección se carga (por defecto, sí).
+func (c CollectionConfig) IsEnabled() bool {
+	return c.Enabled == nil || *c.Enabled
 }
 
 // TaxonomyConfig describe una taxonomía (tags, categorías, etc.).

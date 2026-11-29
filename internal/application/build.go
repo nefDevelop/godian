@@ -68,6 +68,7 @@ type FeedGenerator interface {
 type Options struct {
 	Site          domain.SiteConfig
 	Taxonomies    []domain.TaxonomyConfig
+	Collections   []domain.CollectionConfig
 	Giscus        domain.GiscusConfig
 	Nav           []domain.NavLink
 	Social        []domain.SocialLink
@@ -122,6 +123,8 @@ func NewBuild(content ContentLoader, md MarkdownRenderer, render PageRenderer, o
 	nav := navFor(opts.I18n, opts.Site.Language)
 	if len(opts.Nav) > 0 {
 		nav = navFromLinks(opts.Nav)
+	} else {
+		nav = withoutDisabledCollections(nav, opts.Collections)
 	}
 	return &Build{content: content, md: md, render: render, output: out, feeds: feeds, opts: opts, nav: nav, css: opts.CSS, js: opts.JS, chunkDeps: opts.ChunkDeps}
 }
@@ -237,12 +240,15 @@ func (b *Build) Run() (Summary, error) {
 	}
 	paths = append(paths, archivePaths...)
 
-	// Documentación.
-	docsPaths, err := b.renderDocs(c.Docs)
-	if err != nil {
-		return Summary{}, err
+	// Documentación: solo si la colección sigue activa. Sin esto se generaban
+	// /docs/ y /docs/tags/ aunque se hubiera declarado `enabled: false`.
+	if b.collectionEnabled("docs") {
+		docsPaths, err := b.renderDocs(c.Docs)
+		if err != nil {
+			return Summary{}, err
+		}
+		paths = append(paths, docsPaths...)
 	}
-	paths = append(paths, docsPaths...)
 
 	// Páginas sueltas (colección "pages", p. ej. "about").
 	pagePaths, err := b.renderPages(c.Pages)
@@ -1340,6 +1346,15 @@ type adminOptionsFile struct {
 	Taxonomies map[string][]string `json:"taxonomies"`
 	Authors    []string            `json:"authors"`
 	Series     []string            `json:"series"`
+	// Collections son las colecciones activas y su carpeta real, para que un
+	// cliente externo (p. ej. el plugin de Obsidian) sepa dónde escribir.
+	Collections []AdminCollection `json:"collections,omitempty"`
+}
+
+// AdminCollection describe una colección activa para clientes externos.
+type AdminCollection struct {
+	Name   string `json:"name"`
+	Folder string `json:"folder"`
 }
 
 // writeAdmin genera el admin estático cuando admin.mode = remote.
@@ -1456,6 +1471,21 @@ func (b *Build) writeAdmin(c domain.Content) error {
 	}
 
 	options := adminOptionsFile{Taxonomies: map[string][]string{}}
+	for _, col := range b.opts.Collections {
+		if !col.IsEnabled() {
+			continue
+		}
+		folder := col.Folder
+		if folder == "" {
+			folder = col.Name
+		}
+		// Ruta real dentro del repo, tal como la usa el loader. Se publica
+		// para que un cliente externo escriba en la colección correcta.
+		options.Collections = append(options.Collections, AdminCollection{
+			Name:   col.Name,
+			Folder: path.Join(col.ContentDir, folder),
+		})
+	}
 	for _, tax := range b.opts.Taxonomies {
 		terms := make([]string, 0, len(tax.Terms))
 		for _, term := range tax.Terms {
@@ -1797,6 +1827,39 @@ func navFromLinks(links []domain.NavLink) []Link {
 		out[i] = Link{Label: l.Label, URL: l.URL, Children: navFromLinks(l.Children)}
 	}
 	return out
+}
+
+// withoutDisabledCollections quita del nav por defecto los enlaces a
+// colecciones desactivadas, que dejarían de existir en la salida.
+func withoutDisabledCollections(nav []Link, cols []domain.CollectionConfig) []Link {
+	disabled := make(map[string]bool, len(cols))
+	for _, c := range cols {
+		if !c.IsEnabled() {
+			disabled[c.Name] = true
+		}
+	}
+	if len(disabled) == 0 {
+		return nav
+	}
+	out := make([]Link, 0, len(nav))
+	for _, l := range nav {
+		if disabled[strings.Trim(l.URL, "/")] {
+			continue
+		}
+		out = append(out, l)
+	}
+	return out
+}
+
+// collectionEnabled indica si la colección está declarada y activa. Una
+// colección ausente de la config se considera activa (comportamiento previo).
+func (b *Build) collectionEnabled(name string) bool {
+	for _, c := range b.opts.Collections {
+		if c.Name == name {
+			return c.IsEnabled()
+		}
+	}
+	return true
 }
 
 func navFor(dict map[string]string, lang string) []Link {

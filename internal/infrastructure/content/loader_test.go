@@ -136,3 +136,39 @@ func TestPostParityFieldsLoaded(t *testing.T) {
 		t.Errorf("Downloads = %+v", p.Downloads)
 	}
 }
+
+func TestDisabledCollectionIsNotLoaded(t *testing.T) {
+	dir := t.TempDir()
+	write(t, filepath.Join(dir, "docs", "guia.md"), "---\ntitle: Guia\ntags: [guide]\n---\ncuerpo")
+
+	cfg := domain.DefaultConfig()
+	cfg.Build.ContentDir = dir
+	cfg.Collections = domain.DefaultCollections()
+	enabled := false
+	for i := range cfg.Collections {
+		if cfg.Collections[i].Name == "docs" {
+			cfg.Collections[i].Enabled = &enabled
+		}
+	}
+
+	c, err := NewLoader(cfg).Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(c.Docs) != 0 {
+		t.Fatalf("docs = %d, want 0: la coleccion esta desactivada", len(c.Docs))
+	}
+}
+
+func TestCollectionEnabledByDefault(t *testing.T) {
+	dir := t.TempDir()
+	write(t, filepath.Join(dir, "docs", "guia.md"), "---\ntitle: Guia\n---\ncuerpo")
+
+	c, err := loaderFor(t, dir).Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(c.Docs) != 1 {
+		t.Fatalf("docs = %d, want 1: sin enabled explicito debe cargarse", len(c.Docs))
+	}
+}

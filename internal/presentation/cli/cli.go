@@ -432,6 +432,7 @@ func generate(cfg domain.Config, drafts bool) (application.Summary, error) {
 	opts := application.Options{
 		Site:          cfg.Site,
 		Taxonomies:    cfg.Taxonomies,
+		Collections:   cfg.Collections,
 		Giscus:        cfg.Giscus,
 		Nav:           cfg.Nav,
 		Social:        cfg.Social,

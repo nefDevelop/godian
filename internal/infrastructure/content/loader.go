@@ -18,18 +18,26 @@ import (
 type Loader struct {
 	contentDir  string
 	collections map[string]string
+	disabled    map[string]bool
 }
 
 // NewLoader construye un Loader a partir de la configuración del sitio.
 func NewLoader(cfg domain.Config) *Loader {
 	cols := make(map[string]string, len(cfg.Collections))
+	disabled := make(map[string]bool, len(cfg.Collections))
 	for _, c := range cfg.Collections {
+		if !c.IsEnabled() {
+			// Una colección desactivada no debe caer al nombre por defecto:
+			// sin esta marca se seguía cargando content/docs.
+			disabled[c.Name] = true
+			continue
+		}
 		cols[c.Name] = c.Folder
 	}
-	return &Loader{contentDir: cfg.Build.ContentDir, collections: cols}
+	return &Loader{contentDir: cfg.Build.ContentDir, collections: cols, disabled: disabled}
 }
 
-// Load carga todas las colecciones conocidas.
+// Load carga todas las colecciones conocidas, salvo las desactivadas.
 func (l *Loader) Load() (domain.Content, error) {
 	var c domain.Content
 	var err error
@@ -53,6 +61,9 @@ func (l *Loader) Load() (domain.Content, error) {
 
 // LoadPosts carga la colección "blog".
 func (l *Loader) LoadPosts() ([]domain.BlogPost, error) {
+	if !l.active("blog") {
+		return nil, nil
+	}
 	files, err := listFiles(l.folder("blog", "blog"), ".md", ".mdx")
 	if err != nil {
 		return nil, err
@@ -86,6 +97,9 @@ func (l *Loader) LoadPosts() ([]domain.BlogPost, error) {
 
 // LoadDocs carga la colección "docs".
 func (l *Loader) LoadDocs() ([]domain.Doc, error) {
+	if !l.active("docs") {
+		return nil, nil
+	}
 	files, err := listFiles(l.folder("docs", "docs"), ".md", ".mdx")
 	if err != nil {
 		return nil, err
@@ -116,6 +130,9 @@ func (l *Loader) LoadDocs() ([]domain.Doc, error) {
 
 // LoadAuthors carga la colección "authors" (archivos YAML).
 func (l *Loader) LoadAuthors() ([]domain.Author, error) {
+	if !l.active("authors") {
+		return nil, nil
+	}
 	files, err := listFiles(l.folder("authors", "authors"), ".yaml", ".yml")
 	if err != nil {
 		return nil, err
@@ -142,6 +159,9 @@ func (l *Loader) LoadAuthors() ([]domain.Author, error) {
 
 // LoadSeries carga la colección "series" (archivos YAML).
 func (l *Loader) LoadSeries() ([]domain.Series, error) {
+	if !l.active("series") {
+		return nil, nil
+	}
 	files, err := listFiles(l.folder("series", "series"), ".yaml", ".yml")
 	if err != nil {
 		return nil, err
@@ -168,6 +188,9 @@ func (l *Loader) LoadSeries() ([]domain.Series, error) {
 
 // LoadPages carga la colección "pages" (Markdown con frontmatter o YAML).
 func (l *Loader) LoadPages() ([]domain.Page, error) {
+	if !l.active("pages") {
+		return nil, nil
+	}
 	dir := l.folder("pages", "pages")
 	files, err := listFiles(dir, ".md", ".mdx", ".yaml", ".yml")
 	if err != nil {
@@ -212,6 +235,11 @@ func (l *Loader) folder(name, fallback string) string {
 		return filepath.Join(l.contentDir, f)
 	}
 	return filepath.Join(l.contentDir, fallback)
+}
+
+// active indica si la colección está declarada y activada.
+func (l *Loader) active(name string) bool {
+	return !l.disabled[name]
 }
 
 // listFiles devuelve (dir absoluto, ruta relativa) de los archivos bajo dir

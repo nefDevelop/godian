@@ -51,6 +51,7 @@ render:
 # Si se omite, se usan las colecciones estándar (blog, docs, authors, series, pages).
 # collections:
 #   - { name: blog, folder: blog }
+#   - { name: docs, folder: docs, enabled: false }  # no se carga ni se genera
 
 # Comentarios (opcional). Rellena con los datos de giscus.app.
 giscus:

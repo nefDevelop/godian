@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-11-29
+
+### Added
+
+- `collections[].enabled` disables a collection without deleting its content:
+  it is not loaded, generates no pages (`/docs/` included), and disappears from
+  the schema, from the default nav and from `admin/options.json`.
+- `admin/options.json` publishes the active collections with their real folder,
+  so external clients (the Obsidian plugin) know where to write.
+
 ## [0.1.2] - 2026-11-29
 
 ### Fixed

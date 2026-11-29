@@ -91,9 +91,12 @@ build:
     wide:  { width: 1200, fit: fit }
 
 # Colecciones (opcional; por defecto: blog, docs, authors, series, pages)
+# `enabled: false` desactiva una colección sin borrar su contenido: no se carga,
+# no genera páginas (`/docs/` incluido), sale del schema y de options.json, y
+# desaparece del nav por defecto.
 collections:
   - { name: blog, folder: blog }
-  - { name: docs, folder: docs }
+  - { name: docs, folder: docs, enabled: false }
 
 # Taxonomías configurables (opcional; por defecto tags y categories)
 taxonomies:

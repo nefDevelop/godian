@@ -36,6 +36,9 @@ func applyDefaults(cfg *domain.Config) error {
 	if len(cfg.Collections) == 0 {
 		cfg.Collections = domain.DefaultCollections()
 	}
+	for i := range cfg.Collections {
+		cfg.Collections[i].ContentDir = cfg.Build.ContentDir
+	}
 	if len(cfg.Taxonomies) == 0 {
 		cfg.Taxonomies = domain.DefaultTaxonomies()
 	}
