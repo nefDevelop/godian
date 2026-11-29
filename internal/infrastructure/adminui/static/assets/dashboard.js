@@ -29,6 +29,7 @@ async function loadCollection(state, collection) {
 				sha: file.sha,
 				title: titleFrom(parsed.data, parsed.body, basename(entry.path)),
 				date: dateFrom(parsed.data),
+				draft: parsed.data.draft === true,
 			};
 		} catch (err) {
 			files[index] = {
@@ -172,6 +173,7 @@ function fileRow(state, collection, file, navigate, refresh) {
 		},
 			h('span', { class: 'admin-file-title' }, file.title),
 			h('span', { class: 'admin-file-meta' }, relativePath(collection, file.path) + (file.date ? ' · ' + file.date : '')),
+			file.draft ? h('span', { class: 'admin-draft-badge' }, 'Borrador') : null,
 		),
 		actions,
 	);

@@ -235,6 +235,19 @@
 
 .admin-file:hover .admin-file-title { color: var(--admin-accent); }
 
+.admin-draft-badge {
+	font-family: var(--admin-mono);
+	font-size: .66rem;
+	font-weight: 600;
+	letter-spacing: .02em;
+	text-transform: uppercase;
+	padding: .12rem .38rem;
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	color: var(--admin-muted);
+	white-space: nowrap;
+}
+
 .admin-breadcrumb {
 	display: flex;
 	gap: .45rem;

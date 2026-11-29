@@ -928,11 +928,11 @@ func docCardsOf(docs []domain.Doc) []DocCard {
 }
 
 // renderDocTags genera el índice y las páginas de tags de documentación.
+// El índice se genera siempre: la navegación lateral enlaza /docs/tags/ en
+// todas las páginas de docs y, sin él, la verificación reporta una referencia
+// rota cuando no hay docs o ninguno declara tags.
 func (b *Build) renderDocTags(docs []domain.Doc, nav []DocSection) ([]string, error) {
 	terms := docTagTerms(docs)
-	if len(terms) == 0 {
-		return nil, nil
-	}
 
 	label := i18n.T(langOf(b.opts.Site), "ui.docs_tags")
 	index := b.newPage(label, "Documentation tags.")
