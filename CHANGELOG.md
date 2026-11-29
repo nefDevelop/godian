@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-11-29
+
+### Fixed
+
+- `/docs/tags/` is always generated. The docs sidebar links that route on
+  every docs page, so a site with no docs, or with docs that declared no tags,
+  failed the build with `broken reference: docs/index.html -> /docs/tags/`.
+- The admin dashboard marks posts with `draft: true` with a badge. Drafts were
+  previously invisible: the post was committed but never appeared on the site
+  without any hint.
+
 ## [0.1.1] - 2026-11-28
 
 ### Fixed
