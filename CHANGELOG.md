@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-11-29
+
+### Fixed
+
+- The explicit `nav:` is filtered too. Only the default nav skipped disabled
+  collections, so disabling `docs` with `- { label: Docs, url: /docs/ }` in
+  `nav` produced broken references (`search/index.html -> /docs/`) and failed
+  the build. Submenus are filtered recursively.
+
 ## [0.1.4] - 2026-11-29
 
 ### Fixed
