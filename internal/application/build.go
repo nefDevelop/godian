@@ -123,9 +123,10 @@ func NewBuild(content ContentLoader, md MarkdownRenderer, render PageRenderer, o
 	nav := navFor(opts.I18n, opts.Site.Language)
 	if len(opts.Nav) > 0 {
 		nav = navFromLinks(opts.Nav)
-	} else {
-		nav = withoutDisabledCollections(nav, opts.Collections)
 	}
+	// También el nav explícito: un enlace a una colección desactivada deja una
+	// referencia rota y tumba el build.
+	nav = withoutDisabledCollections(nav, opts.Collections)
 	return &Build{content: content, md: md, render: render, output: out, feeds: feeds, opts: opts, nav: nav, css: opts.CSS, js: opts.JS, chunkDeps: opts.ChunkDeps}
 }
 
@@ -1846,6 +1847,8 @@ func withoutDisabledCollections(nav []Link, cols []domain.CollectionConfig) []Li
 		if disabled[strings.Trim(l.URL, "/")] {
 			continue
 		}
+		// Los submenús también pueden apuntar a la colección desactivada.
+		l.Children = withoutDisabledCollections(l.Children, cols)
 		out = append(out, l)
 	}
 	return out
